@@ -57,24 +57,30 @@ export async function getProduct(slug: string): Promise<Product | undefined> {
   return items.find((item) => item.slug === slug);
 }
 
-async function getPostsCached(): Promise<JournalArticle[]> {
+export type PostsResult = { articles: JournalArticle[]; error: boolean };
+
+async function getPostsCached(): Promise<PostsResult> {
   "use cache";
   cacheTag("posts");
   try {
     const posts = await getContent<JournalArticle>("/api/posts");
     cacheLife(CONTENT_LIFE);
-    return posts;
+    return { articles: posts, error: false };
   } catch (error) {
     unstable_rethrow(error);
     console.error("[website] Could not load /api/posts; rendering without backend content.", error);
     cacheLife(CONTENT_LIFE);
-    return [];
+    return { articles: [], error: true };
   }
+}
+
+export async function getPostsResult(): Promise<PostsResult> {
+  return getPostsCached();
 }
 
 export async function getPosts(): Promise<JournalArticle[]> {
   try {
-    return await getPostsCached();
+    return (await getPostsCached()).articles;
   } catch (error) {
     unstable_rethrow(error);
     console.error("[website] Could not load /api/posts; rendering without backend content.", error);

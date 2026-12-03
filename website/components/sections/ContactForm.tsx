@@ -26,7 +26,7 @@ import { gsap, ScrollTrigger } from "@/lib/animations";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 
-export function ContactForm() {
+export function ContactForm({ showHeading = true, showWhatsApp = true }: { showHeading?: boolean; showWhatsApp?: boolean }) {
   const params = useSearchParams();
   const product = (params.get("product") ?? "").slice(0, 120);
   const formRef = useRef<HTMLFormElement>(null);
@@ -102,11 +102,11 @@ export function ContactForm() {
       onChange={handleChange}
       onSubmit={handleSubmit}
     >
-      <div className="wf-contact-form-heading">
+      {showHeading && <div className="wf-contact-form-heading">
         <p className="wf-contact-kicker">Send us a note</p>
         <h2>How can we help?</h2>
         <p>Share a few details and we’ll help direct your enquiry to the right place.</p>
-      </div>
+      </div>}
 
       {product && <input type="hidden" name="product" value={product} />}
       {/* Honeypot — hidden from people, tempting to bots. */}
@@ -188,9 +188,9 @@ export function ContactForm() {
       <button className="wf-contact-submit" type="submit" disabled={pending || !ready}>
         {pending ? "Sending…" : "Submit"}
       </button>
-      <WhatsAppLink className="wf-contact-whatsapp" message={product ? `Hello Wine Friend, I would like to enquire about "${product}".` : undefined}>
+      {showWhatsApp && <WhatsAppLink className="wf-contact-whatsapp" message={product ? `Hello Wine Friend, I would like to enquire about "${product}".` : undefined}>
         <WhatsAppIcon monochrome /> Prefer WhatsApp? Chat with us directly
-      </WhatsAppLink>
+      </WhatsAppLink>}
     </form>
   );
 }

@@ -10,7 +10,7 @@
     "shared"
   ],
   "scripts": {
-    "dev": "npm run dev:website",
+    "dev": "node scripts/dev.cjs",
     "dev:backend": "npm run dev --workspace @winefriend/backend",
     "dev:website": "npm run dev --workspace @winefriend/website",
     "dev:dashboard": "npm run dev --workspace @winefriend/dashboard",
