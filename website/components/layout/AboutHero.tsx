@@ -28,17 +28,17 @@ export function AboutHero() {
             </Button>
           </div>
         </div>
-        <div className="wf-about-hero-visual">
-          <Img
-            src="/images/about/about-hero-studio.jpg"
-            alt="Wine bottle, red wine glass, fresh purple grapes and grapevine leaves"
-            fill
-            priority
-            sizes="(max-width: 767px) 92vw, 44vw"
-            className="wf-about-hero-visual-img object-cover"
-          />
-        </div>
       </Container>
+      <div className="wf-about-hero-visual" aria-hidden="true">
+        <Img
+          src="/images/about/about-hero-studio.jpg"
+          alt=""
+          fill
+          priority
+          sizes="(max-width: 767px) 92vw, 48vw"
+          className="wf-about-hero-visual-img object-contain"
+        />
+      </div>
     </section>
   );
 }
