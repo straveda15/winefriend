@@ -3721,3 +3721,855 @@ a.wf-contact-detail:hover .wf-contact-detail-icon {
   .wf-jcard--featured .wf-jcard-link { margin-top: 1.5rem; padding-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .wf-jcard, .wf-jcard * { transition-duration: .01ms !important; } }
+
+
+/* Redesigned Business Solutions page */
+.wf-biz-page {
+  min-width: 0;
+  background: var(--ivory);
+  color: var(--charcoal);
+}
+
+.wf-biz-container {
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.wf-biz-section {
+  padding-block: clamp(2.5rem, 4.2vw, 3.75rem);
+}
+
+.wf-biz-header {
+  text-align: center;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.wf-biz-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0;
+  color: var(--charcoal);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(1.75rem, 2.7vw, 2.45rem);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: 1.1;
+}
+
+.wf-biz-section-title::before,
+.wf-biz-section-title::after {
+  width: min(14vw, 8.5rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(198 154 58 / 65%));
+  content: "";
+}
+
+.wf-biz-section-title::after {
+  background: linear-gradient(90deg, rgb(198 154 58 / 65%), transparent);
+}
+
+.wf-biz-section-subtitle {
+  max-width: 38rem;
+  margin: .55rem auto 0;
+  color: var(--charcoal-light);
+  font-size: clamp(.9rem, 1.02vw, .98rem);
+  line-height: 1.68;
+}
+
+/* 1. Hero */
+.wf-biz-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(6.5rem, 8.5vw, 8rem) clamp(2rem, 3.5vw, 3rem);
+  color: var(--charcoal);
+  background: var(--ivory);
+}
+
+.wf-biz-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+}
+
+.wf-biz-hero-copy {
+  min-width: 0;
+}
+
+.wf-biz-hero-eyebrow {
+  margin: 0 0 .7rem;
+  color: var(--wine-red);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.wf-biz-hero-title {
+  max-width: 16ch;
+  margin: 0;
+  color: var(--charcoal);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(2.3rem, 3.85vw, 3.65rem);
+  font-weight: 400;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.wf-biz-hero-description {
+  max-width: 35rem;
+  margin: 1.1rem 0 1.65rem;
+  color: var(--charcoal-light);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: clamp(.94rem, 1.05vw, 1rem);
+  line-height: 1.78;
+}
+
+.wf-biz-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .8rem;
+}
+
+.wf-biz-hero-actions > a {
+  min-height: 2.65rem;
+}
+
+.wf-biz-hero-primary {
+  box-shadow: 0 1px 0 rgb(112 72 24 / 28%), 0 3px 7px rgb(112 72 24 / 13%), 0 8px 18px rgb(112 72 24 / 10%);
+}
+
+.wf-biz-hero-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 0 rgb(112 72 24 / 28%), 0 5px 10px rgb(112 72 24 / 16%), 0 11px 20px rgb(112 72 24 / 12%);
+}
+
+.wf-biz-hero-secondary {
+  border-color: rgb(198 154 58 / 65%);
+  color: var(--charcoal);
+}
+
+.wf-biz-hero-secondary:hover {
+  transform: translateY(-2px);
+}
+
+.wf-biz-hero-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid rgb(198 154 58 / 30%);
+  background: var(--cream);
+  box-shadow: 16px 16px 0 var(--cream-dark);
+}
+
+.wf-biz-hero-media .wf-image-shell,
+.wf-biz-hero-media img {
+  border-radius: 0;
+}
+
+.wf-biz-hero-media-frame {
+  position: absolute;
+  z-index: 1;
+  inset: .75rem;
+  border: 1px solid rgb(198 154 58 / 32%);
+  pointer-events: none;
+}
+
+.wf-biz-hero-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+  padding-top: 1.35rem;
+  border-top: 1px solid rgb(198 154 58 / 24%);
+}
+
+.wf-biz-hero-stat {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  min-width: 0;
+  padding-inline: clamp(.75rem, 1.5vw, 1.35rem);
+  border-right: 1px solid rgb(198 154 58 / 26%);
+}
+
+.wf-biz-hero-stat:first-child {
+  padding-left: 0;
+}
+
+.wf-biz-hero-stat:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.wf-biz-hero-stat-icon {
+  display: inline-grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: none;
+  place-items: center;
+  vertical-align: middle;
+  border: 1px solid rgb(198 154 58 / 38%);
+  border-radius: 9999px;
+  background: var(--cream);
+  color: var(--wine-red);
+}
+
+.wf-biz-hero-stat-icon svg {
+  display: block;
+  margin: 0;
+  align-self: center;
+  justify-self: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  stroke-width: 1.65;
+}
+
+.wf-biz-hero-stat strong {
+  display: block;
+  color: var(--charcoal);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.wf-biz-hero-stat span {
+  display: block;
+  color: var(--charcoal-light);
+  font-size: .78rem;
+  line-height: 1.35;
+}
+
+/* 2. Who We Serve */
+.wf-biz-serve {
+  background: var(--cream);
+}
+
+.wf-biz-serve-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.wf-biz-serve-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  min-height: 15rem;
+}
+
+.wf-biz-serve-card:nth-child(even) .wf-biz-serve-media {
+  order: 2;
+}
+
+.wf-biz-serve-media {
+  position: relative;
+  min-height: 15rem;
+  overflow: hidden;
+  background: var(--cream-dark);
+}
+
+.wf-biz-serve-media .wf-image-shell,
+.wf-biz-serve-media img {
+  border-radius: 0;
+}
+
+.wf-biz-serve-badge {
+  position: absolute;
+  z-index: 2;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  width: 2.45rem;
+  height: 2.45rem;
+  place-items: center;
+  border: 1px solid rgb(198 154 58 / 45%);
+  border-radius: 9999px;
+  background: var(--ivory);
+  color: var(--wine-red);
+  box-shadow: 0 4px 12px rgb(50 42 27 / 10%);
+}
+
+.wf-biz-serve-badge svg {
+  display: block;
+  width: 1.15rem;
+  height: 1.15rem;
+  stroke-width: 1.6;
+}
+
+.wf-biz-serve-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  text-align: left;
+}
+
+.wf-biz-serve-card:nth-child(even) .wf-biz-serve-body {
+  order: 1;
+}
+
+.wf-biz-serve-body h3 {
+  margin: 0 0 .5rem;
+  color: var(--charcoal);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.wf-biz-serve-body p {
+  margin: 0;
+  color: var(--charcoal-light);
+  font-size: .84rem;
+  line-height: 1.6;
+}
+
+/* 3. Our Business Solutions */
+.wf-biz-solutions {
+  background: var(--ivory);
+}
+
+.wf-biz-solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid rgb(198 154 58 / 24%);
+  border-bottom: 1px solid rgb(198 154 58 / 24%);
+}
+
+.wf-biz-solution-item {
+  display: flex;
+  align-items: flex-start;
+  gap: .9rem;
+  padding: 1.5rem clamp(.85rem, 1.6vw, 1.4rem);
+  border-right: 1px solid rgb(198 154 58 / 26%);
+  transition: background-color 240ms ease;
+}
+
+.wf-biz-solution-item:last-child {
+  border-right: 0;
+}
+
+.wf-biz-solution-item:hover {
+  background: rgb(244 239 229 / 45%);
+}
+
+.wf-biz-solution-icon {
+  display: flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(198 154 58 / 38%);
+  border-radius: 9999px;
+  color: var(--wine-red);
+  background: var(--cream);
+  transition: border-color 240ms ease, color 240ms ease, background-color 240ms ease;
+}
+
+.wf-biz-solution-item:hover .wf-biz-solution-icon {
+  border-color: var(--gold);
+  background: var(--ivory);
+  color: var(--charcoal);
+}
+
+.wf-biz-solution-icon svg {
+  display: block;
+  width: 1.15rem;
+  height: 1.15rem;
+  stroke-width: 1.6;
+}
+
+.wf-biz-solution-item h3 {
+  margin: 0 0 .35rem;
+  color: var(--charcoal);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.wf-biz-solution-item p {
+  margin: 0;
+  color: var(--charcoal-light);
+  font-size: .84rem;
+  line-height: 1.6;
+}
+
+/* 4. Product Range for Businesses */
+.wf-biz-range {
+  background: var(--cream);
+}
+
+.wf-biz-range-shell {
+  display: grid;
+  grid-template-columns: minmax(14.5rem, 18.5rem) minmax(0, 1fr);
+  align-items: stretch;
+  border: 1px solid rgb(198 154 58 / 28%);
+  background: var(--ivory);
+}
+
+.wf-biz-range-lead {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.5rem, 2.8vw, 2.25rem);
+  color: var(--charcoal);
+  background: var(--cream-dark);
+  border-right: 1px solid rgb(198 154 58 / 28%);
+}
+
+.wf-biz-range-lead h2 {
+  margin: 0 0 .6rem;
+  color: var(--charcoal);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(1.45rem, 2vw, 1.8rem);
+  font-weight: 400;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+}
+
+.wf-biz-range-lead p {
+  margin: 0 0 1.15rem;
+  color: var(--charcoal-light);
+  font-size: .88rem;
+  line-height: 1.65;
+}
+
+.wf-biz-range-link {
+  width: fit-content;
+  color: var(--wine-red);
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgb(198 154 58 / 55%);
+  padding-bottom: .2rem;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+.wf-biz-range-link:hover {
+  color: var(--charcoal);
+  border-color: var(--gold);
+}
+
+.wf-biz-range-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: .85rem;
+  padding: 1.15rem;
+  align-items: start;
+}
+
+.wf-biz-range-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .6rem;
+  text-align: center;
+  color: var(--charcoal);
+  text-decoration: none;
+}
+
+.wf-biz-range-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 1px solid rgb(198 154 58 / 22%);
+  background: var(--cream);
+}
+
+.wf-biz-range-thumb .wf-image-shell,
+.wf-biz-range-thumb img {
+  border-radius: 0;
+  transition: transform 420ms ease;
+}
+
+.wf-biz-range-item:hover .wf-biz-range-thumb img {
+  transform: scale(1.05);
+}
+
+.wf-biz-range-item span {
+  color: var(--charcoal);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: .88rem;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: color 200ms ease;
+}
+
+.wf-biz-range-item:hover span {
+  color: var(--wine-red);
+}
+
+/* 5. Our Approach */
+.wf-biz-approach {
+  background: var(--ivory);
+}
+
+.wf-biz-approach-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 2rem);
+}
+
+.wf-biz-approach-track::before {
+  content: "";
+  position: absolute;
+  top: 1.55rem;
+  right: 12%;
+  left: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(198 154 58 / 65%) 10%, rgb(198 154 58 / 65%) 90%, transparent);
+  z-index: 0;
+}
+
+.wf-biz-approach-step {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.wf-biz-approach-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.wf-biz-approach-icon {
+  display: flex;
+  width: 3.1rem;
+  height: 3.1rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(198 154 58 / 50%);
+  border-radius: 9999px;
+  background: var(--cream);
+  color: var(--wine-red);
+  box-shadow: 0 6px 16px rgb(50 42 27 / 8%);
+}
+
+.wf-biz-approach-icon svg {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  stroke-width: 1.65;
+}
+
+.wf-biz-approach-chevron {
+  position: absolute;
+  right: -1.15rem;
+  width: 1rem;
+  height: 1rem;
+  color: var(--wine-red);
+  background: var(--ivory);
+}
+
+.wf-biz-approach-step h3 {
+  margin: 0 0 .45rem;
+  color: var(--charcoal);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.04rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.wf-biz-approach-step h3 span {
+  color: var(--wine-red);
+}
+
+.wf-biz-approach-step p {
+  max-width: 18rem;
+  margin: 0 auto;
+  color: var(--charcoal-light);
+  font-size: .84rem;
+  line-height: 1.6;
+}
+
+/* 6. Why Choose WineFriend? */
+.wf-biz-why {
+  padding-block: clamp(2.5rem, 4.2vw, 3.5rem);
+  color: var(--charcoal);
+  background: var(--cream);
+  border-top: 1px solid rgb(198 154 58 / 20%);
+  border-bottom: 1px solid rgb(198 154 58 / 20%);
+}
+
+.wf-biz-why-grid {
+  display: grid;
+  grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.wf-biz-why-heading h2 {
+  margin: 0;
+  color: var(--charcoal);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: 400;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+}
+
+.wf-biz-why-items {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.wf-biz-why-item {
+  padding-inline: clamp(.85rem, 1.5vw, 1.35rem);
+  border-left: 1px solid rgb(198 154 58 / 30%);
+  text-align: center;
+}
+
+.wf-biz-why-icon {
+  display: flex;
+  width: 2.55rem;
+  height: 2.55rem;
+  margin: 0 auto .7rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(198 154 58 / 45%);
+  border-radius: 9999px;
+  background: var(--ivory);
+  color: var(--wine-red);
+}
+
+.wf-biz-why-icon svg {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
+  stroke-width: 1.6;
+}
+
+.wf-biz-why-item h3 {
+  margin: 0 0 .35rem;
+  color: var(--charcoal);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.wf-biz-why-item p {
+  margin: 0;
+  color: var(--charcoal-light);
+  font-size: .82rem;
+  line-height: 1.58;
+}
+
+/* 7. A Glimpse of Our Work */
+.wf-biz-glimpse {
+  background: var(--ivory);
+}
+
+.wf-biz-glimpse-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  gap: .8rem;
+}
+
+.wf-biz-glimpse-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgb(198 154 58 / 26%);
+  background: var(--cream-dark);
+}
+
+.wf-biz-glimpse-frame .wf-image-shell,
+.wf-biz-glimpse-frame img {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+  transition: transform 500ms ease;
+}
+
+.wf-biz-glimpse-frame:hover img {
+  transform: scale(1.05);
+}
+
+/* 8. Final CTA */
+.wf-biz-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-block: clamp(3.5rem, 6vw, 5.25rem);
+  text-align: center;
+  color: var(--ivory);
+  background: var(--charcoal);
+}
+
+.wf-biz-cta-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.wf-biz-cta-bg .wf-image-shell {
+  background: var(--charcoal);
+}
+
+.wf-biz-cta-bg .wf-image-shell::before {
+  display: none;
+}
+
+.wf-biz-cta-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(36 33 29 / 64%) 0%, rgb(36 33 29 / 76%) 100%);
+}
+
+.wf-biz-cta-content {
+  position: relative;
+  z-index: 1;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.wf-biz-cta-content h2 {
+  margin: 0;
+  color: #fffaf0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+.wf-biz-cta-content p {
+  margin: .75rem 0 1.5rem;
+  color: rgb(255 247 234 / 88%);
+  font-size: clamp(.94rem, 1.1vw, 1.04rem);
+  line-height: 1.65;
+}
+
+.wf-biz-cta-button:hover {
+  transform: translateY(-2px);
+}
+
+/* Responsive Business Solutions */
+@media (max-width: 1199px) {
+  .wf-biz-range-shell {
+    grid-template-columns: 1fr;
+  }
+  .wf-biz-range-lead {
+    border-right: 0;
+    border-bottom: 1px solid rgb(198 154 58 / 28%);
+  }
+  .wf-biz-range-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .wf-biz-why-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .wf-biz-why-item:first-child {
+    border-left: 0;
+  }
+}
+
+@media (max-width: 1023px) {
+  .wf-biz-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+  .wf-biz-hero-title {
+    max-width: none;
+  }
+  .wf-biz-hero-media {
+    max-width: 34rem;
+    box-shadow: 10px 10px 0 var(--cream-dark);
+  }
+  .wf-biz-hero-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .wf-biz-hero-stat {
+    padding-inline: 0;
+    border-right: 0;
+  }
+  .wf-biz-serve-grid {
+    gap: .85rem;
+  }
+  .wf-biz-solutions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 0;
+    border-bottom: 0;
+    gap: 1rem;
+  }
+  .wf-biz-solution-item {
+    border: 1px solid rgb(198 154 58 / 26%);
+    background: var(--ivory);
+  }
+  .wf-biz-solution-item:last-child {
+    border-right: 1px solid rgb(198 154 58 / 26%);
+  }
+  .wf-biz-approach-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
+  }
+  .wf-biz-approach-track::before,
+  .wf-biz-approach-chevron {
+    display: none;
+  }
+  .wf-biz-why-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+  }
+  .wf-biz-why-item {
+    border-left: 0;
+    padding-inline: .5rem;
+  }
+  .wf-biz-glimpse-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .wf-biz-hero-strip {
+    grid-template-columns: 1fr;
+    gap: .75rem;
+  }
+  .wf-biz-serve-grid,
+  .wf-biz-solutions-grid,
+  .wf-biz-approach-track,
+  .wf-biz-why-items {
+    grid-template-columns: 1fr;
+  }
+  .wf-biz-serve-card {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .wf-biz-serve-card:nth-child(even) .wf-biz-serve-media,
+  .wf-biz-serve-card:nth-child(even) .wf-biz-serve-body {
+    order: initial;
+  }
+  .wf-biz-serve-media {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+  .wf-biz-serve-body {
+    padding: 1.25rem;
+  }
+  .wf-biz-range-grid,
+  .wf-biz-glimpse-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
