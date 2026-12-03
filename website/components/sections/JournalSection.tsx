@@ -1,8 +1,7 @@
 import { JournalSectionView } from "@/components/sections/JournalSectionView";
-import { getPosts } from "@/lib/content";
-import { journalPreviewFallback } from "@/data/journal";
+import { getPostsResult } from "@/lib/content";
 
 export async function JournalSection({ preview = false }: { preview?: boolean }) {
-  const articles = await getPosts();
-  return <JournalSectionView articles={articles.length > 0 ? articles : journalPreviewFallback} preview={preview} />;
+  const result = await getPostsResult();
+  return <JournalSectionView articles={result.articles} error={result.error} preview={preview} />;
 }

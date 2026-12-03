@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Container } from "@/components/layout/Container";
 import { FadeUp } from "@/components/animations/FadeUp";
@@ -39,7 +38,6 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
 export default function JournalArticlePage({ params }: ArticlePageProps) {
   return (
     <>
-      <Header />
       <Suspense fallback={<main className="wf-section wf-detail-page bg-ivory py-14 lg:py-22" aria-busy="true" />}>
         <JournalArticleContent params={params} />
       </Suspense>

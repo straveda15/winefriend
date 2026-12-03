@@ -4,15 +4,15 @@ import { useState } from "react";
 import type { ImageProps } from "next/image";
 import { Img } from "@/components/ui/Img";
 
-const FALLBACK_IMAGE = "/images/journal/indian-wine-experience.webp";
+export const JOURNAL_FALLBACK_IMAGE = "/images/journal/indian-wine-experience.webp";
 
 export function JournalImage({
   src,
-  fallbackSrc = FALLBACK_IMAGE,
+  fallbackSrc = JOURNAL_FALLBACK_IMAGE,
   onError,
   ...props
 }: Omit<ImageProps, "src"> & { src?: string; fallbackSrc?: string }) {
-  const fallback = fallbackSrc ?? FALLBACK_IMAGE;
+  const fallback = fallbackSrc ?? JOURNAL_FALLBACK_IMAGE;
   const sourceKey = `${src ?? ""}|${fallback}`;
   const [failure, setFailure] = useState<{ sourceKey: string; fallbackFailed: boolean } | null>(null);
   const sourceFailure = failure?.sourceKey === sourceKey ? failure : null;

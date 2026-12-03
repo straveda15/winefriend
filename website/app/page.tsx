@@ -1,4 +1,4 @@
-import { Header } from "@/components/layout/Header";
+import { Suspense } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { CollectionSection } from "@/components/sections/CollectionSection";
@@ -6,17 +6,16 @@ import { BusinessSection } from "@/components/sections/BusinessSection";
 import { ToursSection } from "@/components/sections/ToursSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { JournalSection } from "@/components/sections/JournalSection";
+import { JournalSectionView } from "@/components/sections/JournalSectionView";
 import { CtaSection } from "@/components/sections/CtaSection";
 import { HomeIntro } from "@/components/sections/HomeIntro";
 import { ImageGallery } from "@/components/ui/ImageGallery";
+import { HomeContactSection } from "@/components/sections/HomeContactSection";
 
 export default function Home() {
   return (
     <>
       <HomeIntro />
-      <Suspense fallback={<Header />}>
-        <Header />
-      </Suspense>
       <main>
         <HeroSection />
         <Suspense fallback={null}>
@@ -25,14 +24,14 @@ export default function Home() {
         <BusinessSection preview />
         <ToursSection preview />
         <ImageGallery />
-        <Suspense fallback={null}>
+        <Suspense fallback={<JournalSectionView articles={[]} loading preview />}>
           <JournalSection preview />
         </Suspense>
         <AboutSection preview />
         <CtaSection />
+        <HomeContactSection />
       </main>
       <Footer />
     </>
   );
 }
-import { Suspense } from "react";

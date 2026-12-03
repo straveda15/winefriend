@@ -67,6 +67,7 @@ export function Header() {
   useGSAP(
     () => {
       if (shouldWaitForIntro) return;
+      if (pathname !== "/") return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
       const intro = gsap.timeline({ defaults: { ease: "power3.out" } });

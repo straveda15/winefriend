@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./catalogue.css";
 import { LenisProvider } from "@/lib/lenis";
 import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
 import { GoldenDustCursor } from "@/components/ui/GoldenDustCursor";
+import { Header } from "@/components/layout/Header";
 
 const playfair = localFont({
   src: "../public/fonts/PlayfairDisplay-Variable.ttf",
@@ -86,7 +88,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${playfair.variable} ${inter.variable} ${italianno.variable} antialiased`}
     >
       <body>
-        <LenisProvider>{children}</LenisProvider>
+        <LenisProvider>
+          <Suspense fallback={null}>
+            <Header />
+          </Suspense>
+          {children}
+        </LenisProvider>
         <WhatsAppFloat />
         <GoldenDustCursor />
       </body>
