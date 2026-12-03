@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
-import { EditorialPageHero } from "@/components/layout/EditorialPageHero";
 import { PageFrame } from "@/components/layout/PageFrame";
-import { BusinessSection } from "@/components/sections/BusinessSection";
+import { BusinessSolutionsPageView } from "@/components/sections/BusinessSolutionsPageView";
+import { getProducts } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Business Solutions | WineFriend",
-  description: "Wine products and customisation for wineries, wine producers, hotels, restaurants, hospitality, corporate gifting, and bulk supply enquiries.",
+  description:
+    "Wine products and customisation for wineries, wine producers, hotels, restaurants, hospitality, corporate gifting, and bulk supply enquiries.",
 };
 
-export default function BusinessSolutionsPage() {
+export default async function BusinessSolutionsPage() {
+  const products = await getProducts();
+
   return (
     <PageFrame>
-      <EditorialPageHero kicker="Business Solutions" title="Wine solutions, made personal." description="Kamaltara Enterprises manufactures and imports wine-related products, with customisation tailored to client specifications and current market trends." image="/images/categories/business-wine-gifting.webp" imageAlt="Wine gifts and accessories for business" />
-      <BusinessSection />
+      <BusinessSolutionsPageView products={products} />
     </PageFrame>
   );
 }
