@@ -5,7 +5,7 @@ import "./globals.css";
 import "./catalogue.css";
 import { LenisProvider } from "@/lib/lenis";
 import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
-import { GoldenDustCursor } from "@/components/ui/GoldenDustCursor";
+import { WineFriendCursor } from "@/components/ui/WineFriendCursor";
 import { Header } from "@/components/layout/Header";
 
 const playfair = localFont({
@@ -95,7 +95,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </LenisProvider>
         <WhatsAppFloat />
-        <GoldenDustCursor />
+        <WineFriendCursor />
       </body>
     </html>
   );
