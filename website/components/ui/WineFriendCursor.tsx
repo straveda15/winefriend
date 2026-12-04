@@ -15,6 +15,7 @@ const INTERACTIVE_SELECTOR = [
   "label[for]",
   "summary",
   "[tabindex]:not([tabindex='-1'])",
+  ".cursor-pointer",
   ".wf-about-work-card",
   ".wf-about-connection-photo",
   ".wf-gallery-item",
@@ -27,28 +28,35 @@ const INTERACTIVE_SELECTOR = [
 
 const ACTIVE_CLASS = "wf-custom-cursor-active";
 
-function GrapeCursorIcon() {
+function GrapeLeafIcon() {
   return (
     <svg className="wf-cursor-grape-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-      {/* Stem */}
-      <path d="M13.5 4.2c-.3 1.7-.2 3 .2 4.3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      {/* Leaf */}
+      {/* Curved stem */}
       <path
-        d="M14 7.6c1.9-2.8 5.2-3.8 8.3-2.5-1.5 3-4.6 4.1-8.3 2.5Z"
+        d="M13.5 9.2C13.5 6.8 14.3 5.1 15.8 4"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+      />
+      {/* Leaf on upper right */}
+      <path
+        d="M14.7 7.6C16.2 5.4 19.6 4.7 21.8 5.5C20.9 7.8 18.2 9.4 15.2 8.7Z"
         fill="currentColor"
       />
-      {/* Grape berries 3-2-1 */}
-      <circle cx="9.2" cy="11.8" r="2.2" stroke="currentColor" strokeWidth="1.35" />
-      <circle cx="14" cy="11.5" r="2.2" stroke="currentColor" strokeWidth="1.35" />
-      <circle cx="18.8" cy="11.8" r="2.2" stroke="currentColor" strokeWidth="1.35" />
-      <circle cx="11.6" cy="16" r="2.2" stroke="currentColor" strokeWidth="1.35" />
-      <circle cx="16.4" cy="16" r="2.2" stroke="currentColor" strokeWidth="1.35" />
-      <circle cx="14" cy="20.2" r="2.2" stroke="currentColor" strokeWidth="1.35" />
+      {/* Top row: 3 berries */}
+      <circle cx="9.4" cy="11.6" r="1.95" stroke="currentColor" strokeWidth="1.25" />
+      <circle cx="14" cy="11.3" r="1.95" stroke="currentColor" strokeWidth="1.25" />
+      <circle cx="18.6" cy="11.6" r="1.95" stroke="currentColor" strokeWidth="1.25" />
+      {/* Middle row: 2 berries */}
+      <circle cx="11.7" cy="15.7" r="1.95" stroke="currentColor" strokeWidth="1.25" />
+      <circle cx="16.3" cy="15.7" r="1.95" stroke="currentColor" strokeWidth="1.25" />
+      {/* Bottom berry */}
+      <circle cx="14" cy="19.8" r="1.95" stroke="currentColor" strokeWidth="1.25" />
     </svg>
   );
 }
 
-/** Custom burgundy ring / grape-glow cursor for desktop pointer devices. */
+/** Custom animated WineFriend burgundy cursor with Default, Hover (grape-and-leaf + glow), and Click (filled + ripple) states. */
 export function WineFriendCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
   const pulseTimerRef = useRef<number | null>(null);
@@ -71,11 +79,16 @@ export function WineFriendCursor() {
 
     const isInteractive = (target: EventTarget | null) => {
       if (!(target instanceof Element)) return false;
-      return Boolean(target.closest(INTERACTIVE_SELECTOR));
+      if (target.closest(INTERACTIVE_SELECTOR)) return true;
+      return window.getComputedStyle(target).cursor === "pointer";
     };
 
     const setCursorState = (className: string, active: boolean) => {
       cursorEl.classList.toggle(className, active);
+    };
+
+    const applyPosition = () => {
+      cursorEl.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
     };
 
     const hideCursor = () => {
@@ -97,12 +110,15 @@ export function WineFriendCursor() {
         currentX = targetX;
         currentY = targetY;
       } else {
-        currentX += dx * 0.36;
-        currentY += dy * 0.36;
-        frameId = window.requestAnimationFrame(step);
+        currentX += dx * 0.38;
+        currentY += dy * 0.38;
       }
 
-      cursorEl.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+      applyPosition();
+
+      if (currentX !== targetX || currentY !== targetY) {
+        frameId = window.requestAnimationFrame(step);
+      }
     };
 
     const scheduleFrame = () => {
@@ -132,7 +148,7 @@ export function WineFriendCursor() {
         currentX = targetX;
         currentY = targetY;
         visible = true;
-        cursorEl.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+        applyPosition();
         setCursorState("is-visible", true);
       }
 
@@ -149,14 +165,13 @@ export function WineFriendCursor() {
         currentX = targetX;
         currentY = targetY;
         visible = true;
-        cursorEl.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+        applyPosition();
         setCursorState("is-visible", true);
       }
 
       updateHoverFromPoint(targetX, targetY, event.target);
       setCursorState("is-pressed", true);
       setCursorState("is-pulsing", false);
-      // Force reflow on the pulse ring so rapid clicks retrigger the ripple cleanly.
       void cursorEl.offsetWidth;
       setCursorState("is-pulsing", true);
 
@@ -164,7 +179,7 @@ export function WineFriendCursor() {
       pulseTimerRef.current = window.setTimeout(() => {
         setCursorState("is-pulsing", false);
         pulseTimerRef.current = null;
-      }, 460);
+      }, 480);
     };
 
     const handlePointerUp = (event: PointerEvent) => {
@@ -233,7 +248,7 @@ export function WineFriendCursor() {
       <div className="wf-cursor-ripple wf-cursor-ripple--outer" />
       <div className="wf-cursor-ripple wf-cursor-ripple--inner" />
       <div className="wf-cursor-circle">
-        <GrapeCursorIcon />
+        <GrapeLeafIcon />
       </div>
     </div>
   );
