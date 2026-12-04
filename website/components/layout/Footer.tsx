@@ -37,10 +37,10 @@ export function Footer() {
   }, { scope: footerRef });
 
   return (
-    <footer ref={footerRef} className="wf-footer bg-[#24211D] text-white pt-5 lg:pt-6 pb-2">
+    <footer ref={footerRef} className="wf-footer bg-[#24211D] text-white pt-4 lg:pt-5 pb-2">
       <GrapevineDecoration className="wf-vine wf-vine--bottom-left wf-vine--footer" variant="champagne" />
       <Container className="wf-botanical-content">
-        <div className="wf-footer-main grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.35fr_.85fr_.7fr_1.6fr] gap-5 lg:gap-6 mb-5">
+        <div className="wf-footer-main grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.35fr_.85fr_.7fr_1.6fr] gap-4 lg:gap-5 mb-3">
           {/* Brand */}
           <div>
             <BrandLogo inverse />
@@ -142,7 +142,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="wf-footer-bottom border-t border-white/10 pt-3 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+        <div className="wf-footer-bottom border-t border-white/10 pt-2.5 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
           <p className="text-xs text-white/30 font-sans">
             &copy; {currentYear} WineFriend<sup className="wf-trademark-inline" aria-hidden="true">™</sup>. All rights reserved.
           </p>
@@ -159,11 +159,11 @@ export function Footer() {
             <div className="flex flex-col items-center gap-1 sm:items-start">
               <span className="font-sans text-[9px] uppercase tracking-[0.16em] text-white/40">Developed By</span>
               <img
-                src="/images/straveda-logo1.png"
+                src="/stravedalogo.png?v=4"
                 alt="Straveda"
-                width="1600"
-                height="1600"
-                className="h-16 w-16 object-contain"
+                width="1200"
+                height="240"
+                className="h-5 w-auto object-contain"
               />
             </div>
           </div>
