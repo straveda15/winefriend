@@ -275,42 +275,37 @@ export function BusinessSolutionsPageView({ products }: { products: Product[] })
       {/* 1. Split Hero */}
       <section className="wf-section wf-biz-hero" aria-labelledby="wf-biz-hero-title">
         <GrapevineDecoration className="wf-vine wf-vine--top-right wf-vine--about" variant="champagne" />
-        <Container className="wf-botanical-content wf-biz-container">
-          <div className="wf-biz-hero-grid">
-            <div className="wf-biz-hero-copy">
-              <p className="wf-biz-hero-eyebrow">BUSINESS SOLUTIONS</p>
-              <h1 id="wf-biz-hero-title" className="wf-biz-hero-title wf-display-heading">
-                Wine Solutions for Businesses That Value Quality.
-              </h1>
-              <p className="wf-biz-hero-description">
-                From bulk supply to customised products, Kamaltara Enterprises partners with
-                wineries, hospitality brands, retailers and organisations to deliver reliable,
-                wine-focused solutions.
-              </p>
-              <div className="wf-biz-hero-actions">
-                <Button href="/contact" variant="primary" className="wf-biz-hero-primary">
-                  Discuss Your Requirement
-                </Button>
-                <Button href="/products" variant="secondary" icon={false} className="wf-biz-hero-secondary wf-hero-outline">
-                  Explore Our Products
-                </Button>
-              </div>
-            </div>
-
-            <div className="wf-biz-hero-media">
-              <Img
-                src="/images/categories/business-wine-gifting.webp"
-                alt="Wine gifts and accessories arranged for business supply"
-                fill
-                priority
-                sizes="(max-width: 1023px) 100vw, 45vw"
-                className="object-cover"
-              />
-              <div className="wf-biz-hero-media-frame" aria-hidden="true" />
+        <Container className="wf-botanical-content wf-biz-container wf-biz-hero-content">
+          <div className="wf-biz-hero-copy">
+            <p className="wf-biz-hero-eyebrow">BUSINESS SOLUTIONS</p>
+            <h1 id="wf-biz-hero-title" className="wf-biz-hero-title wf-display-heading">
+              Wine Solutions for Businesses That Value Quality.
+            </h1>
+            {/* <p className="wf-biz-hero-description">
+              From bulk supply to customised products, Kamaltara Enterprises partners with
+              wineries, hospitality brands, retailers and organisations to deliver reliable,
+              wine-focused solutions.
+            </p> */}
+            <div className="wf-biz-hero-actions">
+              <Button href="/contact" variant="primary" className="wf-biz-hero-primary">
+                Discuss Your Requirement
+              </Button>
+              <Button href="/products" variant="secondary" icon={false} className="wf-biz-hero-secondary wf-hero-outline">
+                Explore Our Products
+              </Button>
             </div>
           </div>
-
         </Container>
+        <div className="wf-biz-hero-media">
+          <Img
+            src="/images/categories/business-wine-gifting.webp"
+            alt="Wine gifts and accessories arranged for business supply"
+            fill
+            priority
+            sizes="(max-width: 767px) 92vw, 46vw"
+            className="wf-biz-hero-media-img object-cover"
+          />
+        </div>
       </section>
 
       {/* 2. Who We Serve */}

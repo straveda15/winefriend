@@ -18,8 +18,8 @@ import { JOURNAL_FALLBACK_IMAGE } from "@/components/ui/JournalImage";
 import { formatDate, UPLOAD_PREFIX } from "@winefriend/shared/constants";
 import type { JournalArticle } from "@winefriend/shared/types";
 
-const FLIP_DURATION_MS = 580;
-const AUTO_TURN_MS = 2400;
+const FLIP_DURATION_MS = 380;
+const AUTO_TURN_MS = 1500;
 const JOURNAL_IMAGE_SIZES = "(max-width: 767px) 84vw, 34vw";
 const STACK_IMAGE_SIZES = "12rem";
 const decodedImages = new Map<string, Promise<boolean>>();
@@ -107,7 +107,7 @@ function ScrapbookImg({
       {...props}
       alt={alt}
       decoding="sync"
-      className={`wf-scrap-photo-image object-cover${className ? ` ${className}` : ""}`}
+      className={`wf-scrap-photo-image object-contain${className ? ` ${className}` : ""}`}
       onError={() => {
         if (resolvedSrc !== JOURNAL_FALLBACK_IMAGE) {
           setFailedSrc(src ?? null);

@@ -142,11 +142,11 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="wf-footer-bottom border-t border-white/10 pt-3 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div className="wf-footer-bottom border-t border-white/10 pt-3 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
           <p className="text-xs text-white/30 font-sans">
             &copy; {currentYear} WineFriend<sup className="wf-trademark-inline" aria-hidden="true">™</sup>. All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-6">
             {legalLinks.map((link) => (
               <span
                 key={link.label}
@@ -156,6 +156,16 @@ export function Footer() {
                 {link.label}
               </span>
             ))}
+            <div className="flex flex-col items-center gap-1 sm:items-start">
+              <span className="font-sans text-[9px] uppercase tracking-[0.16em] text-white/40">Developed By</span>
+              <img
+                src="/images/straveda-logo1.png"
+                alt="Straveda"
+                width="1600"
+                height="1600"
+                className="h-16 w-16 object-contain"
+              />
+            </div>
           </div>
         </div>
       </Container>
