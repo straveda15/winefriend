@@ -7,6 +7,7 @@ import { LenisProvider } from "@/lib/lenis";
 import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
 import { WineFriendCursor } from "@/components/ui/WineFriendCursor";
 import { Header } from "@/components/layout/Header";
+import { HomeIntro } from "@/components/sections/HomeIntro";
 
 const playfair = localFont({
   src: "../public/fonts/PlayfairDisplay-Variable.ttf",
@@ -88,6 +89,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${playfair.variable} ${inter.variable} ${italianno.variable} antialiased`}
     >
       <body>
+        <HomeIntro />
         <LenisProvider>
           <Suspense fallback={null}>
             <Header />

@@ -8,14 +8,12 @@ import { AboutSection } from "@/components/sections/AboutSection";
 import { JournalSection } from "@/components/sections/JournalSection";
 import { JournalSectionView } from "@/components/sections/JournalSectionView";
 import { CtaSection } from "@/components/sections/CtaSection";
-import { HomeIntro } from "@/components/sections/HomeIntro";
 import { ImageGallery } from "@/components/ui/ImageGallery";
 import { HomeContactSection } from "@/components/sections/HomeContactSection";
 
 export default function Home() {
   return (
     <>
-      <HomeIntro />
       <main>
         <HeroSection />
         <Suspense fallback={null}>
