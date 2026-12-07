@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function JournalPage() {
   return (
     <PageFrame>
-      <EditorialPageHero kicker="Wine Journal" title="Stories from the World of Wine" description="Stories from Manoj Jagtap and the Wine Friend team, including Nashik winery visits, grape harvesting, and wine events." image="/images/journal/indian-wine-experience.webp" imageAlt="An Indian wine experience" />
+      <EditorialPageHero kicker="Wine Journal" title="Stories from the World of Wine" description="Stories from Manoj Jagtap and the Wine Friend team, including Nashik winery visits, grape harvesting, and wine events." image="/images/journal/indian-wine-experience.webp" imageAlt="An Indian wine experience" variant="about" heroClassName="wf-journal-hero" />
       <Suspense fallback={<main className="wf-section wf-detail-page bg-ivory py-14 lg:py-22" aria-busy="true" />}>
         <JournalListing />
       </Suspense>

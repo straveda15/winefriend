@@ -10,6 +10,7 @@ interface EditorialPageHeroProps {
   image: string;
   imageAlt: string;
   variant?: "default" | "about";
+  heroClassName?: string;
 }
 
 export function EditorialPageHero({
@@ -19,10 +20,11 @@ export function EditorialPageHero({
   image,
   imageAlt,
   variant = "default",
+  heroClassName = "",
 }: EditorialPageHeroProps) {
   if (variant === "about") {
     return (
-      <section className="wf-about-hero wf-section">
+      <section className={`wf-about-hero wf-section ${heroClassName}`}>
         <Container className="wf-about-hero-content">
           <div className="wf-about-hero-copy-col">
             <TextReveal><p className="wf-about-hero-kicker">{kicker}</p></TextReveal>

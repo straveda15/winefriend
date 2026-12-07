@@ -156,16 +156,6 @@ export function Footer() {
                 {link.label}
               </span>
             ))}
-            <div className="flex flex-col items-center gap-1 sm:items-start">
-              <span className="font-sans text-[9px] uppercase tracking-[0.16em] text-white/40">Developed By</span>
-              <img
-                src="/stravedalogo.png?v=4"
-                alt="Straveda"
-                width="1200"
-                height="240"
-                className="h-5 w-auto object-contain"
-              />
-            </div>
           </div>
         </div>
       </Container>

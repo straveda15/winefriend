@@ -14,8 +14,8 @@ export default function AboutPage() {
   return (
     <PageFrame>
       <AboutHero />
-      <AboutOverview />
       <AboutFounderJourney />
+      <AboutOverview />
       <AboutWorkAndConnections />
     </PageFrame>
   );
