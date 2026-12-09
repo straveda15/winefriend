@@ -284,7 +284,7 @@ export function HeroSection() {
                   loading={index === 0 ? "eager" : "lazy"}
                   fetchPriority={index === 0 ? "high" : undefined}
                   sizes="(max-width: 767px) 100vw, 34vw"
-                  className="wf-hero-photo"
+                  className={`wf-hero-photo${index === 0 ? " wf-hero-photo-fallback" : ""}`}
                   draggable={false}
                   onLoad={() => { if (index === 0) setHeroImageReady(true); }}
                   onError={() => { if (index === 0) setHeroImageReady(true); }}

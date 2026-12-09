@@ -8,7 +8,6 @@ export function HomeContactSection() {
       <Container>
         <div className="wf-home-contact-form">
           <header className="wf-home-contact-heading">
-            <p className="wf-home-contact-kicker">Get in touch</p>
             <h2>Let&apos;s Talk Wine</h2>
             <p>Have a question or looking for something special? We&apos;d love to hear from you.</p>
           </header>
