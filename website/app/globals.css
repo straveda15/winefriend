@@ -2665,8 +2665,9 @@ h1, h2, h3, h4, h5, h6 {
   transition: scale 900ms cubic-bezier(.2, .65, .25, 1);
 }
 
-.wf-hero-image-layer:first-child .wf-hero-photo {
-  visibility: hidden;
+.wf-image-shell[data-image-state] .wf-hero-photo-fallback {
+  opacity: 1;
+  visibility: visible;
 }
 
 .wf-hero-visual-art:hover .wf-hero-image-layer[aria-hidden="false"] .wf-hero-photo { scale: 1.008; }
@@ -3562,14 +3563,6 @@ a.wf-contact-detail:hover .wf-contact-detail-icon {
 .wf-home-contact-heading {
   margin: 0 auto 1.75rem;
   text-align: center;
-}
-
-.wf-home-contact-kicker {
-  margin: 0 0 .55rem;
-  color: var(--burgundy);
-  font: 650 .76rem/1.4 var(--font-sans), sans-serif;
-  letter-spacing: .17em;
-  text-transform: uppercase;
 }
 
 .wf-home-contact-heading h2 {
