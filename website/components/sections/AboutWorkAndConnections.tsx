@@ -148,7 +148,6 @@ function AboutConnectionsGallery() {
   const groupRef = useRef<HTMLDivElement>(null);
   const tweenRef = useRef<gsap.core.Tween | null>(null);
   const dragRef = useRef({ active: false, pointerId: -1, startX: 0, trackX: 0 });
-  const hoverRef = useRef(false);
 
   useGSAP(() => {
     const viewport = viewportRef.current;
@@ -182,7 +181,6 @@ function AboutConnectionsGallery() {
         ease: "none",
         repeat: -1,
       });
-      if (hoverRef.current) tweenRef.current.pause();
     };
 
     if (!reducedMotion.matches) {
@@ -211,7 +209,7 @@ function AboutConnectionsGallery() {
 
     const onVisibilityChange = () => {
       if (document.hidden) tweenRef.current?.pause();
-      else if (!hoverRef.current && !dragRef.current.active && !reducedMotion.matches) tweenRef.current?.play();
+      else if (!dragRef.current.active && !reducedMotion.matches) tweenRef.current?.play();
     };
     const onMotionChange = () => {
       const currentX = Number(gsap.getProperty(track, "x")) || 0;
@@ -228,16 +226,6 @@ function AboutConnectionsGallery() {
       tweenRef.current = null;
     };
   }, { scope: viewportRef });
-
-  const pause = () => {
-    hoverRef.current = true;
-    tweenRef.current?.pause();
-  };
-
-  const resume = () => {
-    hoverRef.current = false;
-    if (!dragRef.current.active && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) tweenRef.current?.play();
-  };
 
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -268,7 +256,7 @@ function AboutConnectionsGallery() {
   const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (!dragRef.current.active || dragRef.current.pointerId !== event.pointerId) return;
     dragRef.current.active = false;
-    if (!hoverRef.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const track = trackRef.current;
       const group = groupRef.current;
       if (track && group) {
@@ -294,8 +282,6 @@ function AboutConnectionsGallery() {
       className="wf-about-connections-grid"
       role="region"
       aria-label="Wine Friend industry photos"
-      onPointerEnter={(event) => { if (event.pointerType === "mouse") pause(); }}
-      onPointerLeave={(event) => { if (event.pointerType === "mouse") resume(); }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
