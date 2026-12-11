@@ -76,6 +76,9 @@ export function HeroSection() {
   useEffect(() => {
     const handleIntroExit = () => setIntroComplete(true);
     window.addEventListener("wf-home-intro-exit", handleIntroExit);
+    // HomeIntro lives in the root layout, so after client navigation back to Home
+    // its exit event has already fired and the intro element no longer exists.
+    if (!document.querySelector(".wf-home-intro")) setIntroComplete(true);
     return () => window.removeEventListener("wf-home-intro-exit", handleIntroExit);
   }, []);
 

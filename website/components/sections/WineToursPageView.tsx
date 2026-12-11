@@ -3,6 +3,7 @@ import {
   ArrowRight,
   BedDouble,
   Check,
+  Waves,
   Footprints,
   Grape,
   Landmark,
@@ -85,7 +86,7 @@ const highlights: { label: string; icon: LucideIcon }[] = [
 const heritage: { label: string; icon: LucideIcon }[] = [
   { label: "Nashik Darshan", icon: MapPin },
   { label: "Trimbakeshwar Temple", icon: Landmark },
-  { label: "Panchavati & Ramkund", icon: Sparkles },
+  { label: "Panchavati & Ramkund", icon: Waves },
   { label: "Heritage Tours", icon: Footprints },
 ];
 
@@ -108,24 +109,7 @@ export function WineToursPageView() {
   return (
     <div className="wf-wine-tours-page">
       <section className="wf-wt-hero" aria-labelledby="wf-wt-hero-title">
-        <Img
-          src="/images/about/imgHome2-home.jpg"
-          alt="A guest raises a glass above the Nashik vineyards"
-          fill
-          preload
-          sizes="100vw"
-          className="wf-wt-hero-image object-cover"
-        />
         <div className="wf-wt-hero-overlay" aria-hidden="true" />
-        <div className="wf-wt-hero-visual">
-          <Img
-            src="/images/hero/udit-chandra-ctKH9oC1AhU-unsplash.jpg"
-            alt="A bottle of red wine, a glass and grapes"
-            fill
-            sizes="(max-width: 767px) 0px, (max-width: 1023px) 28vw, 26vw"
-            className="object-cover"
-          />
-        </div>
         <Container className="wf-wt-hero-container">
           <div className="wf-wt-hero-copy">
             <TextReveal>
@@ -146,6 +130,15 @@ export function WineToursPageView() {
             </FadeUp>
           </div>
         </Container>
+        <div className="wf-wt-hero-visual">
+          <Img
+            src="/images/hero/udit-chandra-ctKH9oC1AhU-unsplash.jpg"
+            alt="A bottle of red wine, a glass and grapes"
+            fill
+            sizes="(max-width: 767px) 84vw, (max-width: 1023px) 40vw, 30vw"
+            className="object-contain"
+          />
+        </div>
       </section>
 
       <section className="wf-wt-highlights" aria-label="Wine tour highlights">
