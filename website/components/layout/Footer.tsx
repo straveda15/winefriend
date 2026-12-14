@@ -40,7 +40,7 @@ export function Footer() {
     <footer ref={footerRef} className="wf-footer bg-[#24211D] text-white pt-4 lg:pt-5 pb-2">
       <GrapevineDecoration className="wf-vine wf-vine--bottom-left wf-vine--footer" variant="champagne" />
       <Container className="wf-botanical-content">
-        <div className="wf-footer-main grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.35fr_.85fr_.7fr_1.6fr] gap-4 lg:gap-5 mb-3">
+        <div className="wf-footer-main grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[repeat(4,auto)] lg:justify-between gap-4 lg:gap-5 mb-3">
           {/* Brand */}
           <div>
             <BrandLogo inverse />
@@ -146,15 +146,15 @@ export function Footer() {
           <p className="text-xs text-white/30 font-sans">
             &copy; {currentYear} WineFriend<sup className="wf-trademark-inline" aria-hidden="true">™</sup>. All rights reserved.
           </p>
-          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-6">
+          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-6 sm:pr-12">
             {legalLinks.map((link) => (
-              <span
+              <Link
                 key={link.label}
-                className="text-xs text-white/30 font-sans"
-                aria-disabled="true"
+                href={link.href}
+                className="text-xs text-white/30 font-sans py-1 transition-colors"
               >
                 {link.label}
-              </span>
+              </Link>
             ))}
           </div>
         </div>
