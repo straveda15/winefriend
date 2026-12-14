@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
+import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone, Clock3, Mail } from "lucide-react";
 import { Container } from "./Container";
@@ -142,11 +143,11 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="wf-footer-bottom border-t border-white/10 pt-2.5 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+        <div className="wf-footer-bottom border-t border-white/10 pt-2.5 flex flex-col lg:flex-row items-center justify-between gap-2.5 lg:gap-4">
           <p className="text-xs text-white/30 font-sans">
             &copy; {currentYear} WineFriend<sup className="wf-trademark-inline" aria-hidden="true">™</sup>. All rights reserved.
           </p>
-          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-6 sm:pr-12">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 lg:pr-12">
             {legalLinks.map((link) => (
               <Link
                 key={link.label}
@@ -156,6 +157,11 @@ export function Footer() {
                 {link.label}
               </Link>
             ))}
+            {/* Takes its own line on phones; sits after a thin divider from 640px up. */}
+            <span className="flex basis-full items-center justify-center gap-2 text-xs text-white/30 font-sans sm:basis-auto sm:border-l sm:border-white/15 sm:pl-6">
+              Developed by
+              <Image src="/straveda-logo-white.png" alt="Straveda" width={480} height={72} unoptimized className="h-3 w-auto" />
+            </span>
           </div>
         </div>
       </Container>
