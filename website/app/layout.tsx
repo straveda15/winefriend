@@ -82,6 +82,26 @@ export const metadata: Metadata = {
   },
 };
 
+// A refresh (normal or hard) on any page starts the visit over: brand intro, then the home hero.
+// It runs before first paint, so neither the old page nor the old scroll position is shown.
+// Opening a link directly is not a refresh, so shared URLs still land on their own page.
+const restartAtHomeOnReload = `(function () {
+  var entry = performance.getEntriesByType("navigation")[0];
+  if (!entry || entry.type !== "reload") return;
+  history.scrollRestoration = "manual";
+  if (location.pathname !== "/") {
+    document.documentElement.style.visibility = "hidden";
+    location.replace("/");
+    return;
+  }
+  if (location.hash || location.search) history.replaceState(history.state, "", "/");
+  window.scrollTo(0, 0);
+  addEventListener("load", function () {
+    window.scrollTo(0, 0);
+    history.scrollRestoration = "auto";
+  });
+})();`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -89,6 +109,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${playfair.variable} ${inter.variable} ${italianno.variable} antialiased`}
     >
       <body>
+        <script dangerouslySetInnerHTML={{ __html: restartAtHomeOnReload }} />
         <HomeIntro />
         <LenisProvider>
           <Suspense fallback={null}>
