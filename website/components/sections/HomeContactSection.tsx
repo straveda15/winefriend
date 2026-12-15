@@ -8,7 +8,7 @@ export function HomeContactSection() {
       <Container>
         <div className="wf-home-contact-form">
           <header className="wf-home-contact-heading">
-            <h2>Let&apos;s Talk Wine</h2>
+            <h2>The Answer is wine!<br />What was the question?</h2>
             <p>Have a question or looking for something special? We&apos;d love to hear from you.</p>
           </header>
           <Suspense fallback={<div className="wf-contact-form" aria-busy="true" />}>

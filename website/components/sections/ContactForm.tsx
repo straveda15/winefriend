@@ -104,7 +104,7 @@ export function ContactForm({ showHeading = true, showWhatsApp = true }: { showH
     >
       {showHeading && <div className="wf-contact-form-heading">
         <p className="wf-contact-kicker">Send us a note</p>
-        <h2>How can we help?</h2>
+        <h2>The Answer is wine!<br />What was the question?</h2>
         <p>Share a few details and we’ll help direct your enquiry to the right place.</p>
       </div>}
 
